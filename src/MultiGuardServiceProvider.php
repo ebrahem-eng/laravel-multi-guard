@@ -1,10 +1,10 @@
 <?php
 
-namespace Bro\MultiGuard;
+namespace Ebrahemalwish\LaravelMultiGuard;
 
 use Illuminate\Support\ServiceProvider;
-use Bro\MultiGuard\Commands\MakeMultiGuardCommand;
-use Bro\MultiGuard\Commands\RemoveMultiGuardCommand;
+use Ebrahemalwish\LaravelMultiGuard\Commands\MakeMultiGuardCommand;
+use Ebrahemalwish\LaravelMultiGuard\Commands\RemoveMultiGuardCommand;
 
 class MultiGuardServiceProvider extends ServiceProvider
 {

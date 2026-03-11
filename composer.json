@@ -1,5 +1,5 @@
 {
-    "name": "ebrahemalwish/laravel-multi-guard"
+    "name": "ebrahemalwish/laravel-multi-guard",
     "description": "A Laravel package to scaffold multiple authentication guards (web, JWT, Passport) with migrations, models, middleware, controllers, routes, seeders, and views.",
     "type": "library",
     "keywords": ["laravel", "auth", "guard", "multi-guard", "jwt", "passport"],
@@ -18,18 +18,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Bro\\MultiGuard\\": "src/"
+            "Ebrahemalwish\\LaravelMultiGuard\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Bro\\MultiGuard\\Tests\\": "tests/"
+            "Ebrahemalwish\\LaravelMultiGuard\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Bro\\MultiGuard\\MultiGuardServiceProvider"
+                "Ebrahemalwish\\LaravelMultiGuard\\MultiGuardServiceProvider"
             ]
         }
     },

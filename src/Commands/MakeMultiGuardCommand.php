@@ -1,6 +1,6 @@
 <?php
 
-namespace Bro\MultiGuard\Commands;
+namespace Ebrahemalwish\LaravelMultiGuard\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
