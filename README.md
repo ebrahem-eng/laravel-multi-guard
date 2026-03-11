@@ -1,4 +1,4 @@
-# Bro Multi Guard 🛡️
+# Laravel Multi Guard 🛡️
 
 > A Laravel package that scaffolds **multiple authentication guards** in seconds — complete with migrations, models, middleware, controllers, routes, seeders, and a beautiful Aurora UI.
 
@@ -26,7 +26,7 @@ No more copy-pasting boilerplate across `admin`, `vendor`, `driver`, `customer`,
 ## Installation
 
 ```bash
-composer require bro/multi-guard
+composer require ebrahemalwish/laravel-multi-guard
 ```
 
 Laravel's auto-discovery will register the service provider automatically.
@@ -99,7 +99,7 @@ You will be asked to confirm before any files are deleted.
 |------|-------------|
 | `config/auth.php` | Guard entry + provider entry added |
 | `bootstrap/app.php` *(Laravel 11+)* | Route groups + middleware aliases added via `->withRouting()` and `->withMiddleware()` |
-| `app/Http/Kernel.php` *(Laravel 10)* | `$routeMiddleware` entries added |
+| `app/Http/Kernel.php` *(Laravel 10)* | `$middlewareAliases` entries added |
 | `app/Providers/RouteServiceProvider.php` *(Laravel 10)* | Route groups registered in `boot()` |
 | `database/seeders/DatabaseSeeder.php` | `$this->call(GuardSeeder::class)` added |
 | `public/css/style.css` | Aurora UI stylesheet published *(skipped if already exists)* |
@@ -223,4 +223,4 @@ Pull requests welcome. Please open an issue first to discuss what you'd like to 
 
 ## Credits
 
-Built with ❤️ by **Bro**. Aurora UI design system included.
+Built with ❤️ by **Ebrahem Alwish**. Aurora UI design system included.
