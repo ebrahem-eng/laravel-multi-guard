@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Aurora</title>
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <div class="dashboard-page">
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <span class="sidebar-brand-name">Aurora</span>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <div class="nav-section-label">Overview</div>
+
+        <a href="#" class="nav-item active">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          Dashboard
+        </a>
+
+        <a href="#" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          Analytics
+        </a>
+
+        <a href="#" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          Reports
+          <span class="nav-badge">New</span>
+        </a>
+
+        <div class="nav-section-label">Management</div>
+
+        <a href="#" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          Team
+        </a>
+
+        <a href="#" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+          </svg>
+          Billing
+        </a>
+
+        <a href="#" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          Messages
+          <span class="nav-badge">5</span>
+        </a>
+
+        <div class="nav-section-label">System</div>
+
+        <a href="#" class="nav-item">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Settings
+        </a>
+
+      </nav>
+
+      <!-- User -->
+      <div class="sidebar-user">
+        <div class="user-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'Alex Johnson', 0, 2)) }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ auth()->user()->name ?? 'Alex Johnson' }}</div>
+          <div class="user-role">{{ auth()->user()->role ?? 'Administrator' }}</div>
+        </div>
+        <div class="user-status"></div>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <div class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="topbar-search">
+          <svg class="search-icon" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" placeholder="Search anything…" />
+        </div>
+
+        <div class="topbar-spacer"></div>
+
+        <div class="topbar-actions">
+          <button class="topbar-btn" title="Notifications">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span class="notif-dot"></span>
+          </button>
+
+          <button class="topbar-btn" title="Theme">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+          <div class="topbar-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'AJ', 0, 2)) }}</div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="page-content">
+
+        <!-- Header -->
+        <div class="page-header">
+          <div>
+            <p class="page-greeting">Good morning 👋</p>
+            <h1 class="page-title">Your <span>Dashboard</span></h1>
+          </div>
+          <div class="header-actions">
+            <button class="btn-outline">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              Export
+            </button>
+            <button class="btn-sm">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+              </svg>
+              New Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon-wrap violet">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <span class="stat-trend up">↑ 12.5%</span>
+            </div>
+            <div class="stat-value">$84,291</div>
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-sparkline">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 35 L15 28 L30 32 L45 20 L60 22 L75 10 L90 14 L100 8 L100 40 L0 40 Z" fill="url(#g1)"/>
+                <path d="M0 35 L15 28 L30 32 L45 20 L60 22 L75 10 L90 14 L100 8" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon-wrap cyan">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <span class="stat-trend up">↑ 8.1%</span>
+            </div>
+            <div class="stat-value">24,180</div>
+            <div class="stat-label">Active Users</div>
+            <div class="stat-sparkline">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 30 L15 25 L30 28 L45 18 L60 15 L75 20 L90 12 L100 5 L100 40 L0 40 Z" fill="url(#g2)"/>
+                <path d="M0 30 L15 25 L30 28 L45 18 L60 15 L75 20 L90 12 L100 5" fill="none" stroke="#22d3ee" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon-wrap emerald">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <span class="stat-trend down">↓ 2.4%</span>
+            </div>
+            <div class="stat-value">1,394</div>
+            <div class="stat-label">Conversions</div>
+            <div class="stat-sparkline">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 15 L15 12 L30 18 L45 14 L60 22 L75 18 L90 25 L100 22 L100 40 L0 40 Z" fill="url(#g3)"/>
+                <path d="M0 15 L15 12 L30 18 L45 14 L60 22 L75 18 L90 25 L100 22" fill="none" stroke="#10b981" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-icon-wrap amber">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+              </div>
+              <span class="stat-trend up">↑ 18.7%</span>
+            </div>
+            <div class="stat-value">94.2%</div>
+            <div class="stat-label">Growth Rate</div>
+            <div class="stat-sparkline">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 38 L15 30 L30 25 L45 22 L60 16 L75 12 L90 8 L100 4 L100 40 L0 40 Z" fill="url(#g4)"/>
+                <path d="M0 38 L15 30 L30 25 L45 22 L60 16 L75 12 L90 8 L100 4" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+
+          <!-- Chart Card -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Revenue Overview</div>
+                <div class="card-subtitle">Monthly performance — {{ date('Y') }}</div>
+              </div>
+              <span class="card-badge">+24% YoY</span>
+            </div>
+
+            <div class="chart-area">
+              <svg viewBox="0 0 700 200" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="chartGrad2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.2"/>
+                    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="50"  x2="700" y2="50"  stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                <line x1="0" y1="100" x2="700" y2="100" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                <line x1="0" y1="150" x2="700" y2="150" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                <path d="M0 180 L58 160 L116 140 L175 120 L233 100 L291 80 L350 95 L408 70 L466 50 L525 60 L583 40 L641 30 L700 20 L700 200 L0 200 Z" fill="url(#chartGrad)"/>
+                <path d="M0 180 L58 160 L116 140 L175 120 L233 100 L291 80 L350 95 L408 70 L466 50 L525 60 L583 40 L641 30 L700 20" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M0 190 L58 175 L116 165 L175 150 L233 140 L291 125 L350 130 L408 110 L466 100 L525 115 L583 95 L641 85 L700 75 L700 200 L0 200 Z" fill="url(#chartGrad2)"/>
+                <path d="M0 190 L58 175 L116 165 L175 150 L233 140 L291 125 L350 130 L408 110 L466 100 L525 115 L583 95 L641 85 L700 75" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="700" cy="20"  r="4" fill="#8b5cf6" stroke="rgba(139,92,246,0.3)" stroke-width="6"/>
+                <circle cx="700" cy="75"  r="4" fill="#22d3ee" stroke="rgba(34,211,238,0.3)" stroke-width="6"/>
+              </svg>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;margin-top:0.5rem;padding:0 0.125rem;">
+              @foreach(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] as $m)
+                <span style="font-size:0.7rem;color:var(--text-muted);">{{ $m }}</span>
+              @endforeach
+            </div>
+
+            <div style="display:flex;gap:1.5rem;margin-top:1.25rem;">
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <span style="width:12px;height:3px;background:#8b5cf6;border-radius:2px;display:block;"></span>
+                <span style="font-size:0.8rem;color:var(--text-secondary);">Revenue</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <span style="width:12px;height:3px;background:#22d3ee;border-radius:2px;display:block;"></span>
+                <span style="font-size:0.8rem;color:var(--text-secondary);">Target</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="activity-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Live Activity</div>
+                <div class="card-subtitle">Real-time events</div>
+              </div>
+            </div>
+            <ul class="activity-list">
+              <li class="activity-item">
+                <div class="activity-dot violet">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text"><strong>Sarah Chen</strong> joined the workspace</p>
+                  <span class="activity-time">Just now</span>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-dot emerald">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text">Invoice <strong>#INV-4821</strong> paid successfully</p>
+                  <span class="activity-time">3 min ago</span>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-dot cyan">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                  </svg>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text">Q4 report reached <strong>10K views</strong></p>
+                  <span class="activity-time">18 min ago</span>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-dot amber">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text">Server usage exceeded <strong>85%</strong> threshold</p>
+                  <span class="activity-time">34 min ago</span>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-dot rose">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                  </svg>
+                </div>
+                <div class="activity-content">
+                  <p class="activity-text"><strong>Marcus Lee</strong> left a comment on Sprint 12</p>
+                  <span class="activity-time">1 hr ago</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Bottom Grid -->
+        <div class="bottom-grid">
+          <div class="table-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Top Team Members</div>
+                <div class="card-subtitle">Performance this month</div>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th><th>Role</th><th>Tasks</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="name-cell"><div class="mini-avatar">SC</div>Sarah Chen</div></td>
+                  <td>Lead Designer</td><td>48</td>
+                  <td><span class="status-badge active">Active</span></td>
+                </tr>
+                <tr>
+                  <td><div class="name-cell"><div class="mini-avatar" style="background:linear-gradient(135deg,#0891b2,#10b981)">ML</div>Marcus Lee</div></td>
+                  <td>Sr. Engineer</td><td>62</td>
+                  <td><span class="status-badge active">Active</span></td>
+                </tr>
+                <tr>
+                  <td><div class="name-cell"><div class="mini-avatar" style="background:linear-gradient(135deg,#d97706,#f59e0b)">JP</div>Julia Park</div></td>
+                  <td>Product Manager</td><td>35</td>
+                  <td><span class="status-badge pending">Pending</span></td>
+                </tr>
+                <tr>
+                  <td><div class="name-cell"><div class="mini-avatar" style="background:linear-gradient(135deg,#e11d48,#f43f5e)">RN</div>Ryan Nash</div></td>
+                  <td>Data Analyst</td><td>29</td>
+                  <td><span class="status-badge inactive">Away</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="progress-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Project Progress</div>
+                <div class="card-subtitle">Current sprint goals</div>
+              </div>
+            </div>
+            <div class="progress-list">
+              <div class="progress-item">
+                <div class="progress-info"><span class="progress-name">UI Redesign</span><span class="progress-pct">88%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill violet" style="width:88%"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-info"><span class="progress-name">API Integration</span><span class="progress-pct">62%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill cyan" style="width:62%"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-info"><span class="progress-name">Database Optimization</span><span class="progress-pct">74%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill emerald" style="width:74%"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-info"><span class="progress-name">Security Audit</span><span class="progress-pct">45%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill amber" style="width:45%"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-info"><span class="progress-name">Mobile App</span><span class="progress-pct">31%</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill rose" style="width:31%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebar-overlay').classList.toggle('visible');
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebar-overlay').classList.remove('visible');
+    }
+  </script>
+
+</body>
+</html>
